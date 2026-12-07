@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangman Word Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>Guess the Word</h1>
+      <p class="subtitle">Every wrong letter adds to the hangman. Six mistakes and it's over!</p>
+    </header>
+
+    <div class="userbar">
+      <span id="stats"></span>
+      <button id="resetStats" class="btn small ghost" title="Erase saved score and streak">Reset stats</button>
+    </div>
+
+    <div class="controls">
+      <label for="category">Category</label>
+      <select id="category"><option value="">Random</option></select>
+      <label for="difficulty">Level</label>
+      <select id="difficulty">
+        <option value="easy">Easy (x1)</option>
+        <option value="normal" selected>Normal (x1.5)</option>
+        <option value="hard">Hard (x2)</option>
+      </select>
+    </div>
+    <div class="controls">
+      <button id="newGame" class="btn">New Game</button>
+      <button id="dailyBtn" class="btn ghost">📅 Daily Word (+25)</button>
+      <button id="hintBtn" class="btn ghost">💡 Hint (-10 pts)</button>
+      <button id="muteBtn" class="btn ghost small" title="Toggle sound">🔊</button>
+    </div>
+    <p class="timer" id="timer">⏱ 0s</p>
+
+    <div class="board">
+      <svg class="gallows" viewBox="0 0 200 240" aria-label="Hangman drawing">
+        <line x1="20" y1="230" x2="180" y2="230" class="frame"/>
+        <line x1="60" y1="230" x2="60" y2="20" class="frame"/>
+        <line x1="60" y1="20" x2="140" y2="20" class="frame"/>
+        <line x1="140" y1="20" x2="140" y2="50" class="frame"/>
+        <circle cx="140" cy="70" r="20" class="part" id="part-0"/>
+        <line x1="140" y1="90" x2="140" y2="150" class="part" id="part-1"/>
+        <line x1="140" y1="105" x2="112" y2="130" class="part" id="part-2"/>
+        <line x1="140" y1="105" x2="168" y2="130" class="part" id="part-3"/>
+        <line x1="140" y1="150" x2="115" y2="190" class="part" id="part-4"/>
+        <line x1="140" y1="150" x2="165" y2="190" class="part" id="part-5"/>
+      </svg>
+      <div class="info">
+        <p class="category-tag" id="categoryTag">—</p>
+        <p class="hint" id="hint"></p>
+        <div class="lives"><span>Wrong guesses:</span> <strong id="wrongCount">0 / 6</strong></div>
+        <div class="wrong-letters" id="wrongLetters"></div>
+      </div>
+    </div>
+
+    <div class="word" id="word"></div>
+    <p class="message" id="message" role="status"></p>
+    <div class="keyboard" id="keyboard"></div>
+    <form class="solve" id="solveForm">
+      <input id="solveInput" placeholder="Think you know it? Type the whole word" autocomplete="off" maxlength="20">
+      <button class="btn small" type="submit">Guess word</button>
+    </form>
+    <p class="footer">Tip: you can type letters on your keyboard too. Your score is saved in this browser.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
